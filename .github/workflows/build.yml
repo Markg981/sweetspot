@@ -33,7 +33,7 @@ jobs:
       contents: read
       actions: read
     outputs:
-      compila: ${{ steps.file.outputs.compila }}
+      compila: ${{ steps.pacchetti.outputs.compila || steps.file.outputs.compila }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,6 +43,19 @@ jobs:
         env:
           EVENTO: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          compila=true
+          if [ "$EVENTO" = pull_request ]; then
+            git diff --name-only "$BASE...HEAD" > modificati.txt
+            cat modificati.txt
+            grep -q -E '^(configs|board|package|patches|scripts)/|^(Config\.in|external\.desc|external\.mk)$' modificati.txt ||
+              compila=false
+          fi
+          echo "compila=$compila" | tee -a "$GITHUB_OUTPUT"
+      - name: Pacchetti di main ancora validi
+        id: pacchetti
+        if: steps.file.outputs.compila == 'false'
+        env:
           GH_TOKEN: ${{ github.token }}
         run: |
           pacchetti_di_main() {
@@ -57,18 +70,10 @@ jobs:
             done
             return 1
           }
-          compila=true
-          if [ "$EVENTO" = pull_request ]; then
-            git diff --name-only "$BASE...HEAD" > modificati.txt
-            cat modificati.txt
-            grep -q -E '^(configs|board|package|patches|scripts)/|^(Config\.in|external\.desc|external\.mk)$' modificati.txt ||
-              compila=false
-            if [ "$compila" = false ] && ! pacchetti_di_main; then
-              echo "::notice::nessun pacchetto valido di main: si ricompila"
-              compila=true
-            fi
+          if ! pacchetti_di_main; then
+            echo "::notice::nessun pacchetto valido di main: si ricompila"
+            echo "compila=true" | tee -a "$GITHUB_OUTPUT"
           fi
-          echo "compila=$compila" | tee -a "$GITHUB_OUTPUT"
 
   test:
     runs-on: ubuntu-26.04
