@@ -44,11 +44,13 @@ Buildroot stesso e' fissato per tag **e** commit (`BR_VERSION` e `BR_COMMIT` in
 `scripts/build.sh`): se il tag venisse spostato la compilazione si ferma. Le
 correzioni a Buildroot non ancora pubblicate stanno in `patches/buildroot/` e
 `build.sh` le applica una volta sola; oggi c'e' l'aggiornamento di ffmpeg da
-6.1.5 a 9.0.2 (archivio verificato con la firma GPG di FFmpeg, chiave
+6.1.5 a 9.1 (archivio verificato con la firma GPG di FFmpeg, chiave
 FCF986EA15E6E293A5644F10B4322F04D67658D8, prima di fissarne lo sha256), e
-quello di libcurl da 8.22.0 a 8.23.0 (commit 1380aa11 del ramo 2026.08.x di
-Buildroot, ripreso tale e quale: corregge le CVE Critical/High di curl
-pubblicate a fine ottobre 2026). Ogni patch va tolta quando Buildroot
+quello di libcurl da 8.22.0 a 8.24.0 (`package/libcurl` del commit 6ce06dce5d
+del ramo 2026.11.x di Buildroot, archivio verificato con la firma GPG di Daniel
+Stenberg, chiave 27EDEAF22F3ABCEB50DB9A125CC908FDB71E12C2). Insieme chiudono le
+CVE Critical/High di curl e ffmpeg trovate da grype al 29/12/2026, tranne dieci
+in filtri di ffmpeg che l'immagine non compila (`docs/triage-cve.tsv`). Ogni patch va tolta quando Buildroot
 pubblica la stessa versione.
 
 ## Strumenti di compilazione fissati
