@@ -27,7 +27,7 @@ if [ "$(git -C "$BR" rev-parse HEAD)" != "$BR_COMMIT" ]; then
 	exit 1
 fi
 
-# Correzioni di sicurezza a Buildroot non ancora pubblicate (oggi ffmpeg 9.0.2,
+# Correzioni di sicurezza a Buildroot non ancora pubblicate (oggi ffmpeg 9.1 e curl 8.24.0,
 # vedi docs/supply-chain.md). Applicate una sola volta: se una patch e' gia'
 # presente si salta.
 for p in "$ROOT"/patches/buildroot/*.patch; do

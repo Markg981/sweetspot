@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Marco Oliva <ingmarco.oliva@gmail.com>
-Date: Sun, 25 Oct 2026 19:48:58 +0100
-Subject: [PATCH] package/ffmpeg: security bump to version 9.0.2
+From: Marco Oliva <marco.oliva@aveva.com>
+Date: Tue, 29 Dec 2026 12:16:47 +0100
+Subject: [PATCH 1/2] package/ffmpeg: security bump to version 9.1
 
 ---
  ...-x86-yuv2rgb-Fix-build-without-SSSE3.patch | 43 -----------
@@ -22,7 +22,7 @@ Subject: [PATCH] package/ffmpeg: security bump to version 9.0.2
 
 diff --git a/package/ffmpeg/0001-swscale-x86-yuv2rgb-Fix-build-without-SSSE3.patch b/package/ffmpeg/0001-swscale-x86-yuv2rgb-Fix-build-without-SSSE3.patch
 deleted file mode 100644
-index aa56e5a..0000000
+index aa56e5a9b4..0000000000
 --- a/package/ffmpeg/0001-swscale-x86-yuv2rgb-Fix-build-without-SSSE3.patch
 +++ /dev/null
 @@ -1,43 +0,0 @@
@@ -71,7 +71,7 @@ index aa56e5a..0000000
 -
 diff --git a/package/ffmpeg/0003-libavutil-Fix-mips-build.patch b/package/ffmpeg/0003-libavutil-Fix-mips-build.patch
 deleted file mode 100644
-index aeb272c..0000000
+index aeb272c459..0000000000
 --- a/package/ffmpeg/0003-libavutil-Fix-mips-build.patch
 +++ /dev/null
 @@ -1,75 +0,0 @@
@@ -152,7 +152,7 @@ index aeb272c..0000000
 -
 diff --git a/package/ffmpeg/0004-configure-add-extralibs-to-extralibs_xxx.patch b/package/ffmpeg/0004-configure-add-extralibs-to-extralibs_xxx.patch
 deleted file mode 100644
-index 050b34f..0000000
+index 050b34fd89..0000000000
 --- a/package/ffmpeg/0004-configure-add-extralibs-to-extralibs_xxx.patch
 +++ /dev/null
 @@ -1,47 +0,0 @@
@@ -205,7 +205,7 @@ index 050b34f..0000000
 -
 diff --git a/package/ffmpeg/0005-avcodec-mmaldec-Fix-build-error.patch b/package/ffmpeg/0005-avcodec-mmaldec-Fix-build-error.patch
 deleted file mode 100644
-index b3b9012..0000000
+index b3b901264f..0000000000
 --- a/package/ffmpeg/0005-avcodec-mmaldec-Fix-build-error.patch
 +++ /dev/null
 @@ -1,32 +0,0 @@
@@ -243,7 +243,7 @@ index b3b9012..0000000
 -
 diff --git a/package/ffmpeg/0006-avcodec-pcm-bluray-dvd-Use-correct-pointer-types-on-.patch b/package/ffmpeg/0006-avcodec-pcm-bluray-dvd-Use-correct-pointer-types-on-.patch
 deleted file mode 100644
-index a77a0cf..0000000
+index a77a0cf5ec..0000000000
 --- a/package/ffmpeg/0006-avcodec-pcm-bluray-dvd-Use-correct-pointer-types-on-.patch
 +++ /dev/null
 @@ -1,52 +0,0 @@
@@ -301,7 +301,7 @@ index a77a0cf..0000000
 -
 diff --git a/package/ffmpeg/0007-avutil-hwcontext-vaapi-use-the-correct-type.patch b/package/ffmpeg/0007-avutil-hwcontext-vaapi-use-the-correct-type.patch
 deleted file mode 100644
-index 177b4f1..0000000
+index 177b4f1885..0000000000
 --- a/package/ffmpeg/0007-avutil-hwcontext-vaapi-use-the-correct-type.patch
 +++ /dev/null
 @@ -1,28 +0,0 @@
@@ -334,19 +334,19 @@ index 177b4f1..0000000
 -         VASurfaceAttrib buffer_attrs[2] = {
 -             {
 diff --git a/package/ffmpeg/ffmpeg.hash b/package/ffmpeg/ffmpeg.hash
-index 4c489f1..ea38fd4 100644
+index 4c489f168c..316744cb81 100644
 --- a/package/ffmpeg/ffmpeg.hash
 +++ b/package/ffmpeg/ffmpeg.hash
 @@ -1,5 +1,5 @@
  # Locally calculated
 -sha256  05fbe9db1f5452a3605bb1d9bf91da9d4bb08162891692e4f172b58c49109412  ffmpeg-6.1.5.tar.xz
-+sha256  8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e  ffmpeg-9.0.2.tar.xz
++sha256  1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433  ffmpeg-9.1.tar.xz
  sha256  8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643  COPYING.GPLv2
  sha256  246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30  COPYING.LGPLv2.1
 -sha256  cb48bf09a11f5fb576cddb0431c8f5ed0a60157a9ec942adffc13907cbe083f2  LICENSE.md
-+sha256  2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af  LICENSE.md
++sha256  e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8  LICENSE.md
 diff --git a/package/ffmpeg/ffmpeg.mk b/package/ffmpeg/ffmpeg.mk
-index 1289cd5..f30cc2b 100644
+index 1289cd5e72..c0a38433f0 100644
 --- a/package/ffmpeg/ffmpeg.mk
 +++ b/package/ffmpeg/ffmpeg.mk
 @@ -4,7 +4,7 @@
@@ -354,7 +354,7 @@ index 1289cd5..f30cc2b 100644
  ################################################################################
  
 -FFMPEG_VERSION = 6.1.5
-+FFMPEG_VERSION = 9.0.2
++FFMPEG_VERSION = 9.1
  FFMPEG_SOURCE = ffmpeg-$(FFMPEG_VERSION).tar.xz
  FFMPEG_SITE = https://ffmpeg.org/releases
  FFMPEG_INSTALL_STAGING = YES
@@ -390,6 +390,3 @@ index 1289cd5..f30cc2b 100644
  ifeq ($(BR2_PACKAGE_FFMPEG_SWSCALE),y)
  FFMPEG_CONF_OPTS += --enable-swscale
  else
--- 
-2.52.0.windows.1
-

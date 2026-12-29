@@ -25,11 +25,15 @@ permissions:
 jobs:
   # Nelle pull request che non toccano i file dell'immagine non si ricompila:
   # le prove Lyrion e ALSA usano i pacchetti dell'ultima compilazione di main.
+  # I pacchetti di main durano 30 giorni: se non ce ne sono piu', si ricompila.
   # Push su main e sui rami fase*, tag e avvii a mano compilano sempre.
   modifiche:
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      actions: read
     outputs:
-      compila: ${{ steps.file.outputs.compila }}
+      compila: ${{ steps.pacchetti.outputs.compila || steps.file.outputs.compila }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,6 +52,28 @@ jobs:
               compila=false
           fi
           echo "compila=$compila" | tee -a "$GITHUB_OUTPUT"
+      - name: Pacchetti di main ancora validi
+        id: pacchetti
+        if: steps.file.outputs.compila == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pacchetti_di_main() {
+            for r in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?branch=main&event=push&per_page=30" --jq '.workflow_runs[].id'); do
+              nomi=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r/artifacts?per_page=100" \
+                --jq '.artifacts[] | select(.expired | not) | .name') || continue
+              manca=""
+              for n in sweetspot-rpi-aggiornamento.tar sweetspot-x86_64-aggiornamento.tar sweetspot.img.xz; do
+                printf '%s\n' "$nomi" | grep -qx "$n" || manca=1
+              done
+              [ -n "$manca" ] || return 0
+            done
+            return 1
+          }
+          if ! pacchetti_di_main; then
+            echo "::notice::nessun pacchetto valido di main: si ricompila"
+            echo "compila=true" | tee -a "$GITHUB_OUTPUT"
+          fi
 
   test:
     runs-on: ubuntu-26.04
