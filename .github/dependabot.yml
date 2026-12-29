@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Aggiornamenti mensili e raggruppati. Gli aggiornamenti di sicurezza non aspettano il mese.
+# L'immagine Debian di docker/Dockerfile e' esclusa: il digest si aggiorna solo
+# insieme alla data SNAPSHOT (docs/supply-chain.md), e Dependabot cambierebbe solo il primo.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
